@@ -489,7 +489,7 @@ class MockSnapdServer {
     this.confinement,
     this.kernelVersion,
     this.managed = false,
-    this.onClassic = false,
+    this.onClassic,
     this.promptingEnabled = false,
     List<SnapdNotice> notices = const [],
     this.recommendations,
@@ -562,7 +562,7 @@ class MockSnapdServer {
   final String? confinement;
   final String? kernelVersion;
   final bool managed;
-  final bool onClassic;
+  final bool? onClassic;
   bool promptingEnabled;
   final notices = <SnapdNotice>[];
   final List<String>? recommendations;
@@ -1450,7 +1450,7 @@ class MockSnapdServer {
       },
       'kernel-version': kernelVersion,
       'managed': managed,
-      'on-classic': onClassic,
+      if (onClassic != null) 'on-classic': onClassic,
       'refresh': refresh,
       'series': series,
       'system-mode': systemMode,
@@ -1957,6 +1957,38 @@ void main() {
     expect(info.series, equals('16'));
     expect(info.systemMode, equals('run'));
     expect(info.version, equals('2.49'));
+  });
+
+  test('system info on-classic false', () async {
+    final snapd = MockSnapdServer(onClassic: false);
+    await snapd.start();
+    addTearDown(() async {
+      await snapd.close();
+    });
+
+    final client = SnapdClient(socketPath: snapd.socketPath);
+    addTearDown(() async {
+      client.close();
+    });
+
+    final info = await client.systemInfo();
+    expect(info.onClassic, isFalse);
+  });
+
+  test('system info on-classic missing', () async {
+    final snapd = MockSnapdServer();
+    await snapd.start();
+    addTearDown(() async {
+      await snapd.close();
+    });
+
+    final client = SnapdClient(socketPath: snapd.socketPath);
+    addTearDown(() async {
+      client.close();
+    });
+
+    final info = await client.systemInfo();
+    expect(info.onClassic, isNull);
   });
 
   test('tpmfde status', () async {

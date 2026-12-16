@@ -398,7 +398,7 @@ abstract class SnapdSystemInfoResponse with _$SnapdSystemInfoResponse {
     Map<String, dynamic>? features,
     String? kernelVersion,
     @Default(false) bool managed,
-    @Default(false) bool onClassic,
+    bool? onClassic,
     String? series,
     String? systemMode,
     String? version,
