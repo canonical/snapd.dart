@@ -4438,7 +4438,7 @@ mixin _$SnapdSystemInfoResponse {
   Map<String, dynamic>? get features;
   String? get kernelVersion;
   bool get managed;
-  bool get onClassic;
+  bool? get onClassic;
   String? get series;
   String? get systemMode;
   String? get version;
@@ -4525,7 +4525,7 @@ abstract mixin class $SnapdSystemInfoResponseCopyWith<$Res> {
       Map<String, dynamic>? features,
       String? kernelVersion,
       bool managed,
-      bool onClassic,
+      bool? onClassic,
       String? series,
       String? systemMode,
       String? version});
@@ -4553,7 +4553,7 @@ class _$SnapdSystemInfoResponseCopyWithImpl<$Res>
     Object? features = freezed,
     Object? kernelVersion = freezed,
     Object? managed = null,
-    Object? onClassic = null,
+    Object? onClassic = freezed,
     Object? series = freezed,
     Object? systemMode = freezed,
     Object? version = freezed,
@@ -4587,10 +4587,10 @@ class _$SnapdSystemInfoResponseCopyWithImpl<$Res>
           ? _self.managed
           : managed // ignore: cast_nullable_to_non_nullable
               as bool,
-      onClassic: null == onClassic
+      onClassic: freezed == onClassic
           ? _self.onClassic
           : onClassic // ignore: cast_nullable_to_non_nullable
-              as bool,
+              as bool?,
       series: freezed == series
           ? _self.series
           : series // ignore: cast_nullable_to_non_nullable
@@ -4719,7 +4719,7 @@ extension SnapdSystemInfoResponsePatterns on SnapdSystemInfoResponse {
             Map<String, dynamic>? features,
             String? kernelVersion,
             bool managed,
-            bool onClassic,
+            bool? onClassic,
             String? series,
             String? systemMode,
             String? version)?
@@ -4770,7 +4770,7 @@ extension SnapdSystemInfoResponsePatterns on SnapdSystemInfoResponse {
             Map<String, dynamic>? features,
             String? kernelVersion,
             bool managed,
-            bool onClassic,
+            bool? onClassic,
             String? series,
             String? systemMode,
             String? version)
@@ -4819,7 +4819,7 @@ extension SnapdSystemInfoResponsePatterns on SnapdSystemInfoResponse {
             Map<String, dynamic>? features,
             String? kernelVersion,
             bool managed,
-            bool onClassic,
+            bool? onClassic,
             String? series,
             String? systemMode,
             String? version)?
@@ -4858,7 +4858,7 @@ class _SnapdSystemInfoResponse implements SnapdSystemInfoResponse {
       Map<String, dynamic>? features,
       this.kernelVersion,
       this.managed = false,
-      this.onClassic = false,
+      this.onClassic,
       this.series,
       this.systemMode,
       this.version})
@@ -4891,8 +4891,7 @@ class _SnapdSystemInfoResponse implements SnapdSystemInfoResponse {
   @JsonKey()
   final bool managed;
   @override
-  @JsonKey()
-  final bool onClassic;
+  final bool? onClassic;
   @override
   final String? series;
   @override
@@ -4980,7 +4979,7 @@ abstract mixin class _$SnapdSystemInfoResponseCopyWith<$Res>
       Map<String, dynamic>? features,
       String? kernelVersion,
       bool managed,
-      bool onClassic,
+      bool? onClassic,
       String? series,
       String? systemMode,
       String? version});
@@ -5009,7 +5008,7 @@ class __$SnapdSystemInfoResponseCopyWithImpl<$Res>
     Object? features = freezed,
     Object? kernelVersion = freezed,
     Object? managed = null,
-    Object? onClassic = null,
+    Object? onClassic = freezed,
     Object? series = freezed,
     Object? systemMode = freezed,
     Object? version = freezed,
@@ -5043,10 +5042,10 @@ class __$SnapdSystemInfoResponseCopyWithImpl<$Res>
           ? _self.managed
           : managed // ignore: cast_nullable_to_non_nullable
               as bool,
-      onClassic: null == onClassic
+      onClassic: freezed == onClassic
           ? _self.onClassic
           : onClassic // ignore: cast_nullable_to_non_nullable
-              as bool,
+              as bool?,
       series: freezed == series
           ? _self.series
           : series // ignore: cast_nullable_to_non_nullable

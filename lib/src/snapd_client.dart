@@ -398,7 +398,9 @@ abstract class SnapdSystemInfoResponse with _$SnapdSystemInfoResponse {
     Map<String, dynamic>? features,
     String? kernelVersion,
     @Default(false) bool managed,
-    @Default(false) bool onClassic,
+
+    /// Whether snapd runs on a classic system. Null if snapd did not report it.
+    bool? onClassic,
     String? series,
     String? systemMode,
     String? version,

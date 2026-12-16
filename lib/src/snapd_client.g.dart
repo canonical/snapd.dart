@@ -266,7 +266,7 @@ _SnapdSystemInfoResponse _$SnapdSystemInfoResponseFromJson(Map json) =>
       ),
       kernelVersion: json['kernel-version'] as String?,
       managed: json['managed'] as bool? ?? false,
-      onClassic: json['on-classic'] as bool? ?? false,
+      onClassic: json['on-classic'] as bool?,
       series: json['series'] as String?,
       systemMode: json['system-mode'] as String?,
       version: json['version'] as String?,
